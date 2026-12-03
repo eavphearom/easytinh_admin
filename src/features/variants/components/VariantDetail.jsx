@@ -32,7 +32,7 @@ export default function VariantDetail({ variant, onClose }) {
     <div className="-m-4 bg-white">
       <div className="grid gap-6 p-4 lg:grid-cols-[420px_minmax(0,1fr)]">
         <div>
-          <div className="flex aspect-square items-center justify-center overflow-hidden rounded-lg bg-[#F7F9FC]">
+          <div className="flex aspect-square items-center justify-center overflow-hidden rounded-lg bg-[#F3F5F2]">
             <img
               src={selectedImage.src}
               alt={selectedImage.alt}
@@ -55,7 +55,7 @@ export default function VariantDetail({ variant, onClose }) {
                   behavior: "smooth",
                 })
               }
-              className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#D7DFEA] bg-white text-[#64748B] transition hover:bg-[#F7F9FC] hover:text-[#F97316]"
+              className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#DFE5DF] bg-white text-[#647067] transition hover:bg-[#F3F5F2] hover:text-[#345C48]"
               aria-label="Scroll thumbnails left"
             >
               <ChevronLeft size={18} />
@@ -70,10 +70,10 @@ export default function VariantDetail({ variant, onClose }) {
                   key={image.id}
                   type="button"
                   onClick={() => setSelectedImage(image)}
-                  className={`flex aspect-square cursor-pointer items-center justify-center overflow-hidden rounded-lg border bg-[#F8FAFD] transition ${
+                  className={`flex aspect-square cursor-pointer items-center justify-center overflow-hidden rounded-lg border bg-[#F7F9F6] transition ${
                     selectedImage.id === image.id
-                      ? "border-[#F97316] ring-1 ring-[#F97316]"
-                      : "border-[#D7DFEA] hover:border-[#F97316]"
+                      ? "border-[#345C48] ring-1 ring-[#345C48]"
+                      : "border-[#DFE5DF] hover:border-[#345C48]"
                   }`}
                 >
                   <img
@@ -99,7 +99,7 @@ export default function VariantDetail({ variant, onClose }) {
                   behavior: "smooth",
                 })
               }
-              className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#D7DFEA] bg-white text-[#64748B] transition hover:bg-[#F7F9FC] hover:text-[#F97316]"
+              className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#DFE5DF] bg-white text-[#647067] transition hover:bg-[#F3F5F2] hover:text-[#345C48]"
               aria-label="Scroll thumbnails right"
             >
               <ChevronRight size={18} />
@@ -108,7 +108,7 @@ export default function VariantDetail({ variant, onClose }) {
         </div>
 
         <div className="pt-2">
-          <h3 className="text-xl font-bold text-[#03152B]">
+          <h3 className="text-xl font-bold text-[#202923]">
             {variant.product} - Standard ({variant.color})
           </h3>
 
@@ -123,7 +123,7 @@ export default function VariantDetail({ variant, onClose }) {
           </dl>
 
           <div className="mt-8">
-            <h4 className="text-base font-bold text-[#03152B]">Description</h4>
+            <h4 className="text-base font-bold text-[#202923]">Description</h4>
             <p className="mt-3 max-w-xl text-sm leading-6 text-[#475569]">
               {variant.description ||
                 `Standard version in ${variant.color}. Lightweight and responsive cushioning for everyday comfort.`}
@@ -132,15 +132,15 @@ export default function VariantDetail({ variant, onClose }) {
         </div>
       </div>
 
-      <section className="mx-4 mt-2 overflow-hidden rounded-lg border border-[#D7DFEA] bg-white shadow-sm">
-        <div className="flex flex-col justify-between gap-3 border-b border-[#E5EAF1] p-4 sm:flex-row sm:items-center">
+      <section className="mx-4 mt-2 overflow-hidden rounded-lg border border-[#DFE5DF] bg-white shadow-sm">
+        <div className="flex flex-col justify-between gap-3 border-b border-[#DFE5DF] p-4 sm:flex-row sm:items-center">
           <div className="flex items-center gap-2">
-            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#FFF7ED] text-[#F97316]">
+            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#F3F5F2] text-[#345C48]">
               <Boxes size={16} />
             </span>
-            <h4 className="font-bold text-[#03152B]">Real Stock</h4>
+            <h4 className="font-bold text-[#202923]">Real Stock</h4>
           </div>
-          <p className="text-sm font-semibold text-[#03152B]">
+          <p className="text-sm font-semibold text-[#202923]">
             Total Stock:{" "}
             <span className="text-[#15803D]">{totalStock} Pairs</span>
           </p>
@@ -149,7 +149,7 @@ export default function VariantDetail({ variant, onClose }) {
         <div className="overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:h-0 [&::-webkit-scrollbar]:w-0">
           <table className="w-full min-w-[760px]">
             <thead>
-              <tr className="border-b border-[#E5EAF1] bg-[#F8FAFD] text-left text-xs font-semibold text-[#64748B]">
+              <tr className="border-b border-[#DFE5DF] bg-[#F7F9F6] text-left text-xs font-semibold text-[#647067]">
                 <th className="px-4 py-3">Color</th>
                 <th className="px-4 py-3">Size (US)</th>
                 <th className="px-4 py-3">Price (USD)</th>
@@ -162,24 +162,24 @@ export default function VariantDetail({ variant, onClose }) {
               {stockRows.map((row) => (
                 <tr
                   key={row.id}
-                  className="border-b border-[#EEF2F7] text-sm last:border-0 hover:bg-[#F8FAFD]"
+                  className="border-b border-[#EDF2ED] text-sm last:border-0 hover:bg-[#F7F9F6]"
                 >
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
-                      <span className="h-4 w-4 rounded-full border border-[#CBD5E1] bg-white" />
-                      <span className="font-medium text-[#03152B]">
+                      <span className="h-4 w-4 rounded-full border border-[#C8D3CA] bg-white" />
+                      <span className="font-medium text-[#202923]">
                         {row.color}
                       </span>
                     </div>
                   </td>
-                  <td className="px-4 py-3 font-semibold text-[#03152B]">
+                  <td className="px-4 py-3 font-semibold text-[#202923]">
                     {row.size}
                   </td>
-                  <td className="px-4 py-3 font-semibold text-[#03152B]">
+                  <td className="px-4 py-3 font-semibold text-[#202923]">
                     {row.price}
                   </td>
-                  <td className="px-4 py-3 text-[#03152B]">{row.stock}</td>
-                  <td className="px-4 py-3 text-[#03152B]">{row.lowStock}</td>
+                  <td className="px-4 py-3 text-[#202923]">{row.stock}</td>
+                  <td className="px-4 py-3 text-[#202923]">{row.lowStock}</td>
                   <td className="px-4 py-3">
                     <StockBadge stock={row.stock} lowStock={row.lowStock} />
                   </td>
@@ -203,10 +203,10 @@ export default function VariantDetail({ variant, onClose }) {
 function DetailRow({ label, value, link = false }) {
   return (
     <>
-      <dt className="font-semibold text-[#64748B]">{label}</dt>
+      <dt className="font-semibold text-[#647067]">{label}</dt>
       <dd
         className={`font-semibold ${
-          link ? "text-[#F97316]" : "text-[#03152B]"
+          link ? "text-[#345C48]" : "text-[#202923]"
         }`}
       >
         {value}

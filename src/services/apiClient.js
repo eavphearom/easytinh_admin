@@ -1,4 +1,5 @@
 import axios from "axios";
+export const SESSION_EXPIRED_EVENT = "auth:session-expired";
 //Axios configuration
 const apiClient = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL,
@@ -7,7 +8,7 @@ const apiClient = axios.create({
     Accept: "application/json",
   },
 });
-/* Attach token before request ​(Request interceptor) */
+// Attach the current session token before each request.
 apiClient.interceptors.request.use((config) => {
   const token = localStorage.getItem("token");
 
@@ -17,13 +18,19 @@ apiClient.interceptors.request.use((config) => {
 
   return config;
 });
-/* Handle common response errors​​ ​(Response interceptor) */
+// Notify React when the API rejects the current session.
 apiClient.interceptors.response.use(
   (response) => response,
 
   (error) => {
-    if (error.response?.status === 401) {
+    const token = localStorage.getItem("token");
+    const isLogin = error.config?.url === "/auth/login";
+    const requestToken = error.config?.headers?.Authorization;
+    // A late response from an old session must not log out a newly signed-in user.
+    if (error.response?.status === 401 && !isLogin &&
+        (!token || requestToken === `Bearer ${token}`)) {
       localStorage.removeItem("token");
+      window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT));
     }
 
     return Promise.reject(error);

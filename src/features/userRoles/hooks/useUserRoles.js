@@ -1,108 +1,32 @@
 import { useState } from "react";
-
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useAuth } from "../../auth/hooks/useAuth";
+import service from "../services/userRoleService";
 export default function useUserRoles() {
+  const { user } = useAuth();
+  const client = useQueryClient();
   const [search, setSearch] = useState("");
-  const [roleFilter, setRoleFilter] = useState("All Roles");
+  const [roleFilter, setRoleFilter] = useState("");
   const [page, setPage] = useState(1);
   const [perPage, setPerPage] = useState(10);
-
-  const [users, setUsers] = useState([
-    {
-      id: 1,
-      name: "Admin User",
-      email: "admin@gptshoes.com",
-      role: "Super Admin",
-      status: "Active",
-      lastLogin: "Aug 25, 2026",
-    },
-    {
-      id: 2,
-      name: "Store Manager",
-      email: "manager@gptshoes.com",
-      role: "Manager",
-      status: "Active",
-      lastLogin: "Aug 24, 2026",
-    },
-    {
-      id: 3,
-      name: "Inventory Staff",
-      email: "inventory@gptshoes.com",
-      role: "Staff",
-      status: "Inactive",
-      lastLogin: "Aug 20, 2026",
-    },
-  ]);
-
-  const roleOptions = [
-    { value: "All Roles", label: "All Roles" },
-    { value: "Super Admin", label: "Super Admin" },
-    { value: "Manager", label: "Manager" },
-    { value: "Staff", label: "Staff" },
-  ];
-
-  const addUser = (data) => {
-    setUsers((prevUsers) => [
-      {
-        id: Date.now(),
-        lastLogin: "Never",
-        ...data,
-      },
-      ...prevUsers,
-    ]);
-  };
-
-  const updateUser = (id, data) => {
-    setUsers((prevUsers) =>
-      prevUsers.map((user) => (user.id === id ? { ...user, ...data } : user)),
-    );
-  };
-
-  const deleteUser = (id) => {
-    setUsers((prevUsers) => prevUsers.filter((user) => user.id !== id));
-  };
-
-  const filteredUsers = users.filter(
-    (user) =>
-      (roleFilter === "All Roles" || user.role === roleFilter) &&
-      (user.name.toLowerCase().includes(search.toLowerCase()) ||
-        user.email.toLowerCase().includes(search.toLowerCase())),
-  );
-
-  const totalPages = Math.ceil(filteredUsers.length / perPage);
-  const startIndex = (page - 1) * perPage;
-  const paginatedUsers = filteredUsers.slice(startIndex, startIndex + perPage);
-
-  const handleSearch = (value) => {
-    setSearch(value);
-    setPage(1);
-  };
-
-  const handleRoleFilter = (value) => {
-    setRoleFilter(value);
-    setPage(1);
-  };
-
-  const handlePerPageChange = (value) => {
-    setPerPage(Number(value));
-    setPage(1);
-  };
-
-  return {
-    users: paginatedUsers,
-    search,
-    handleSearch,
-    roleFilter,
-    handleRoleFilter,
-    roleOptions,
-    page,
-    setPage,
-    totalPages,
-    totalItems: filteredUsers.length,
-    startIndex,
-    perPage,
-    handlePerPageChange,
-    addUser,
-    updateUser,
-    deleteUser,
-  };
+  const query = useQuery({ queryKey: ["users", user?.id], queryFn: ({ signal }) => service.getAll(signal) });
+  const roles = useQuery({ queryKey: ["user-roles", user?.id], queryFn: ({ signal }) => service.getRoles(signal) });
+  const refresh = () => Promise.all([client.invalidateQueries({ queryKey: ["users"] }), client.invalidateQueries({ queryKey: ["customers"] }), client.invalidateQueries({ queryKey: ["dashboard"] })]);
+  const create = useMutation({ mutationFn: service.create, onSuccess: refresh });
+  const update = useMutation({ mutationFn: service.update, onSuccess: refresh });
+  const remove = useMutation({ mutationFn: service.remove, onSuccess: refresh });
+  const filtered = (query.data?.data || []).filter(item => (!roleFilter || item.role === roleFilter) && `${item.name} ${item.email}`.toLowerCase().includes(search.toLowerCase()));
+  const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+  const currentPage = Math.min(page, totalPages);
+  const startIndex = (currentPage - 1) * perPage;
+  const roleOptions = (roles.data?.data || []).map(role => ({ value: role.code, label: role.name }));
+  const error = query.error || roles.error;
+  return { users: filtered.slice(startIndex, startIndex + perPage), search, roleFilter,
+    onSearch: value => { setSearch(value); setPage(1); }, onRoleFilter: value => { setRoleFilter(value); setPage(1); },
+    roleOptions: [{ value: "", label: "All Roles" }, ...roleOptions], formRoleOptions: roleOptions,
+    page: currentPage, onPageChange: setPage, perPage, startIndex, totalPages, totalItems: filtered.length,
+    handlePerPageChange: value => { setPerPage(Number(value)); setPage(1); },
+    addUser: create.mutateAsync, updateUser: (id, values) => update.mutateAsync({ id, values }), deleteUser: remove.mutateAsync,
+    pending: create.isPending || update.isPending || remove.isPending, loading: query.isPending || roles.isPending,
+    error: error?.response?.data?.message || error?.message, retry: () => { query.refetch(); roles.refetch(); } };
 }

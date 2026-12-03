@@ -1,3 +1,5 @@
+import Table from "../../../components/ui/Table";
+import Button from "../../../components/ui/Button";
 import { Edit2, Search, Trash2 } from "lucide-react";
 import Input from "../../../components/ui/Input";
 import Select from "../../../components/ui/Select";
@@ -5,6 +7,7 @@ import TablePagination from "../../../components/ui/TablePagination";
 
 export default function UserRoleList({
   users,
+  loading,
   search,
   onSearch,
   roleFilter,
@@ -21,12 +24,46 @@ export default function UserRoleList({
   onDelete,
 }) {
   const firstItem = totalItems === 0 ? 0 : startIndex + 1;
-  const lastItem = Math.min(startIndex + perPage, totalItems);
+  const lastItem = Math.min(startIndex + users.length, totalItems);
   const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
 
+  // Custom cells preserve feature UI; Table owns rows, keys and empty states.
+  const columns = [
+    {
+      key: "user", label: "User",
+      render: (_, user) => (<><div className="flex items-center gap-3">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F3F5F2] text-xs font-bold text-[#345C48]">
+                      {user.name
+                        .split(" ")
+                        .map((name) => name[0])
+                        .join("")
+                        .slice(0, 2)}
+                    </div>
+                    <div>
+                      <p className="font-semibold text-[#202923]">
+                        {user.name}
+                      </p>
+                      <p className="text-xs text-[#647067]">{user.email}</p>
+                    </div>
+                  </div></>),
+    },
+    {
+      key: "role", label: "Role",
+      render: (_, user) => (<><span className="rounded-md bg-[#F3F5F2] px-2 py-1 text-xs font-semibold text-[#345C48]">
+                    {user.role}
+                  </span></>),
+    },
+    { key: "phone", label: "Phone" },
+    {
+      key: "actions", label: "Actions",
+      align: "right",
+      render: (_, user) => (<><Actions item={user} onEdit={onEdit} onDelete={onDelete} /></>),
+    },
+  ];
+
   return (
-    <div className="rounded-lg border border-[#D7DFEA] bg-white shadow-sm">
-      <div className="border-b border-[#E5EAF1] p-4">
+    <div className="rounded-lg border border-[#DFE5DF] bg-white shadow-sm">
+      <div className="border-b border-[#DFE5DF] p-4">
         <div className="flex flex-col gap-3 sm:flex-row">
           <div className="relative w-full sm:w-72">
             <Search
@@ -50,61 +87,20 @@ export default function UserRoleList({
         </div>
       </div>
 
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[760px]">
-          <thead>
-            <tr className="border-b border-[#E5EAF1] bg-[#F8FAFD] text-left text-[11px] font-semibold uppercase tracking-wide text-[#64748B]">
-              <th className="px-4 py-3">User</th>
-              <th className="px-4 py-3">Role</th>
-              <th className="px-4 py-3">Status</th>
-              <th className="px-4 py-3">Last Login</th>
-              <th className="px-4 py-3 text-right">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {users.map((user) => (
-              <tr
-                key={user.id}
-                className="border-b border-[#EEF2F7] text-sm transition last:border-0 hover:bg-[#F8FAFD]"
-              >
-                <td className="px-4 py-3">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFF7ED] text-xs font-bold text-[#F97316]">
-                      {user.name
-                        .split(" ")
-                        .map((name) => name[0])
-                        .join("")
-                        .slice(0, 2)}
-                    </div>
-                    <div>
-                      <p className="font-semibold text-[#03152B]">
-                        {user.name}
-                      </p>
-                      <p className="text-xs text-[#64748B]">{user.email}</p>
-                    </div>
-                  </div>
-                </td>
-                <td className="px-4 py-3">
-                  <span className="rounded-md bg-[#FFF7ED] px-2 py-1 text-xs font-semibold text-[#F97316]">
-                    {user.role}
-                  </span>
-                </td>
-                <td className="px-4 py-3">
-                  <StatusBadge status={user.status} />
-                </td>
-                <td className="px-4 py-3 text-[#64748B]">
-                  {user.lastLogin}
-                </td>
-                <td className="px-4 py-3">
-                  <Actions item={user} onEdit={onEdit} onDelete={onDelete} />
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      {/* Search and pagination stay in the feature; Table only renders the current page. */}
+      <Table
+        loading={loading}
+        columns={columns}
+        data={users}
+        rowKey="id"
+        label="Users and Roles"
+        loadingMessage="Loading users..."
+        emptyMessage="No users found."
+        minWidth={760}
+        className="!rounded-none !border-0"
+      />
 
-      <Footer
+      <TablePagination
         firstItem={firstItem}
         lastItem={lastItem}
         totalItems={totalItems}
@@ -120,45 +116,25 @@ export default function UserRoleList({
   );
 }
 
-function StatusBadge({ status }) {
-  return (
-    <span
-      className={`rounded-md px-2 py-1 text-xs font-semibold ${
-        status === "Active"
-          ? "bg-[#DCFCE7] text-[#15803D]"
-          : "bg-[#F1F5F9] text-[#64748B]"
-      }`}
-    >
-      {status}
-    </span>
-  );
-}
-
 function Actions({ item, onEdit, onDelete }) {
   return (
     <div className="flex justify-end gap-1">
-      <button
+      <Button
         type="button"
         onClick={() => onEdit(item)}
-        className="cursor-pointer rounded-lg p-2 text-[#64748B] hover:bg-[#FFF7ED] hover:text-[#F97316]"
+        variant="ghostBrand" size="iconSm"
         aria-label={`Edit ${item.name}`}
       >
         <Edit2 size={15} />
-      </button>
-      <button
+      </Button>
+      <Button
         type="button"
         onClick={() => onDelete(item)}
-        className="cursor-pointer rounded-lg p-2 text-[#64748B] hover:bg-red-50 hover:text-red-600"
+        variant="ghostDanger" size="iconSm"
         aria-label={`Delete ${item.name}`}
       >
         <Trash2 size={15} />
-      </button>
+      </Button>
     </div>
   );
-}
-
-function Footer({
-  ...props
-}) {
-  return <TablePagination {...props} />;
 }

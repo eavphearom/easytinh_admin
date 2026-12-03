@@ -1,5 +1,5 @@
-import { lazy, Suspense } from "react";
-import { Navigate, Outlet, Route, Routes } from "react-router-dom";
+import { lazy, Suspense, useEffect, useState } from "react";
+import { Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
 
 // Layout
 import AdminLayout from "../components/layout/AdminLayout";
@@ -15,6 +15,7 @@ const DashboardPage = lazy(() => import("../pages/DashboardPage"));
 const NotFoundPage = lazy(() => import("../pages/NotFoundPage"));
 
 const BannerPage = lazy(() => import("../pages/BannerPage"));
+const DepartmentPage = lazy(() => import("../pages/DepartmentPage"));
 const BrandPage = lazy(() => import("../pages/BrandPage"));
 const CategoryPage = lazy(() => import("../pages/CategoryPage"));
 const ColorPage = lazy(() => import("../pages/ColorPage"));
@@ -27,11 +28,34 @@ const ProductEditPage = lazy(() => import("../pages/ProductEditPage"));
 const SizePage = lazy(() => import("../pages/SizePage"));
 const UserRolePage = lazy(() => import("../pages/UserRolePage"));
 const VariantPage = lazy(() => import("../pages/VariantPage"));
+const StockMovementPage = lazy(() => import("../pages/StockMovementPage"));
+const DeliveryPage = lazy(() => import("../pages/DeliveryPage"));
 function PageSuspense() {
+  const { pathname, state } = useLocation();
+  // Successful saves can return to a list without flashing a page overlay.
+  const skipLoading = state?.skipPageLoading === true;
   return (
-    <Suspense fallback={<Loading overlay />}>
-      <Outlet />
+    <Suspense fallback={skipLoading ? null : <Loading overlay />}>
+      <PageContent key={pathname} skipLoading={skipLoading} />
     </Suspense>
+  );
+}
+
+function PageContent({ skipLoading = false }) {
+  const [ready, setReady] = useState(skipLoading);
+
+  useEffect(() => {
+    if (skipLoading) return;
+    const timer = window.setTimeout(() => setReady(true), 350);
+    return () => window.clearTimeout(timer);
+  }, [skipLoading]);
+
+  // Only pathname changes remount this boundary; filters and modals stay mounted.
+  return (
+    <>
+      <Outlet />
+      {!skipLoading && !ready && <Loading overlay />}
+    </>
   );
 }
 export default function AppRoutes() {
@@ -53,6 +77,7 @@ export default function AppRoutes() {
             <Route index element={<DashboardPage />} />
             <Route path="/banner" element={<BannerPage />} />
             <Route path="/category" element={<CategoryPage />} />
+            <Route path="/departments" element={<DepartmentPage />} />
             <Route path="/brand" element={<BrandPage />} />
             <Route path="/color" element={<ColorPage />} />
             <Route path="/size" element={<SizePage />} />
@@ -60,6 +85,9 @@ export default function AppRoutes() {
             <Route path="/products/create" element={<ProductCreatePage />} />
             <Route path="/products/:id/edit" element={<ProductEditPage />} />
             <Route path="/variants" element={<VariantPage />} />
+            <Route path="/stock-movement" element={<StockMovementPage />} />
+            <Route path="/settings/delivery" element={<DeliveryPage />} />
+            <Route path="/setting/delivery" element={<Navigate to="/settings/delivery" replace />} />
             <Route path="/orders" element={<OrderPage />} />
             <Route path="/customers" element={<CustomerPage />} />
             <Route path="/user-role" element={<UserRolePage />} />

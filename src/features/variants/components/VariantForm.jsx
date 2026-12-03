@@ -22,9 +22,9 @@ const productOptions = [
 ];
 
 const colorOptions = [
-  { value: "Midnight Navy", label: "Midnight Navy", colorCode: "#1E2B3F" },
-  { value: "Royal Blue", label: "Royal Blue", colorCode: "#F97316" },
-  { value: "Cool Gray", label: "Cool Gray", colorCode: "#64748B" },
+  { value: "Midnight Navy", label: "Midnight Navy", colorCode: "#244333" },
+  { value: "Royal Blue", label: "Royal Blue", colorCode: "#345C48" },
+  { value: "Cool Gray", label: "Cool Gray", colorCode: "#647067" },
 ];
 
 const sizeOptions = [
@@ -155,27 +155,27 @@ export default function VariantForm({ variant = null, onSubmit, onCancel }) {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="-m-4 bg-[#F7F9FC]">
+    <form onSubmit={handleSubmit(onSubmit)} className="-m-4 bg-[#F3F5F2]">
       <div className="space-y-4 p-4">
-        <div className="flex flex-col justify-between gap-3 border-b border-[#E5EAF1] pb-4 sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-3 border-b border-[#DFE5DF] pb-4 sm:flex-row sm:items-center">
           <div>
-            <div className="mb-1 flex items-center gap-1.5 text-xs font-medium text-[#64748B]">
+            <div className="mb-1 flex items-center gap-1.5 text-xs font-medium text-[#647067]">
               <span>Dashboard</span>
               <span>/</span>
               <span>Products</span>
               <span>/</span>
-              <span className="font-semibold text-[#03152B]">
+              <span className="font-semibold text-[#202923]">
                 {variant ? "Edit Variant" : "Create Variant"}
               </span>
             </div>
-            <h3 className="text-2xl font-bold tracking-tight text-[#03152B]">
+            <h3 className="text-2xl font-bold tracking-tight text-[#202923]">
               {variant ? "Edit Variant" : "Create Variant"}
             </h3>
           </div>
         </div>
 
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
-          <section className="rounded-lg border border-[#D7DFEA] bg-white p-4 shadow-sm">
+          <section className="rounded-lg border border-[#DFE5DF] bg-white p-4 shadow-sm">
             <CardTitle
               icon={<Info size={16} />}
               title="Variant Information"
@@ -216,7 +216,7 @@ export default function VariantForm({ variant = null, onSubmit, onCancel }) {
               <textarea
                 {...register("description")}
                 placeholder="Enter description"
-                className="min-h-24 w-full rounded-lg border border-[#D7DFEA] bg-white p-3 text-sm text-[#03152B] outline-none placeholder:text-[#8A98AA] focus:border-[#F97316] focus:ring-2 focus:ring-[#F97316]/10"
+                className="min-h-24 w-full rounded-lg border border-[#DFE5DF] bg-white p-3 text-sm text-[#202923] outline-none placeholder:text-[#8A98AA] focus:border-[#345C48] focus:ring-2 focus:ring-[#345C48]/10"
               />
               {errors.description && (
                 <p className="mt-1 text-sm text-red-500">
@@ -226,14 +226,14 @@ export default function VariantForm({ variant = null, onSubmit, onCancel }) {
             </div>
           </section>
 
-          <section className="rounded-lg border border-[#D7DFEA] bg-white p-4 shadow-sm">
+          <section className="rounded-lg border border-[#DFE5DF] bg-white p-4 shadow-sm">
             <div className="mb-4 flex items-start justify-between gap-3">
               <CardTitle
                 icon={<ImagePlus size={16} />}
                 title="Variant Images"
                 compact
               />
-              <span className="rounded-full bg-[#FFF7ED] px-3 py-1 text-xs font-semibold text-[#F97316]">
+              <span className="rounded-full bg-[#F3F5F2] px-3 py-1 text-xs font-semibold text-[#345C48]">
                 Max 5 images
               </span>
             </div>
@@ -242,8 +242,8 @@ export default function VariantForm({ variant = null, onSubmit, onCancel }) {
           </section>
         </div>
 
-        <section className="rounded-lg border border-[#D7DFEA] bg-white shadow-sm">
-          <div className="flex flex-col justify-between gap-3 border-b border-[#E5EAF1] p-4 sm:flex-row sm:items-center">
+        <section className="rounded-lg border border-[#DFE5DF] bg-white shadow-sm">
+          <div className="flex flex-col justify-between gap-3 border-b border-[#DFE5DF] p-4 sm:flex-row sm:items-center">
             <CardTitle
               icon={<PackagePlus size={16} />}
               title="Variant Stock"
@@ -266,7 +266,7 @@ export default function VariantForm({ variant = null, onSubmit, onCancel }) {
           <div className="overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:h-0 [&::-webkit-scrollbar]:w-0">
             <table className="w-full min-w-[900px]">
               <thead>
-                <tr className="border-b border-[#E5EAF1] bg-[#F8FAFD] text-left text-[11px] font-semibold uppercase tracking-wide text-[#64748B]">
+                <tr className="border-b border-[#DFE5DF] bg-[#F7F9F6] text-left text-[11px] font-semibold uppercase tracking-wide text-[#647067]">
                   <th className="px-2 py-3">Color</th>
                   <th className="px-2 py-3">Size</th>
                   <th className="px-2 py-3">Price (USD)</th>
@@ -279,7 +279,7 @@ export default function VariantForm({ variant = null, onSubmit, onCancel }) {
                   <tr
                     key={row.id}
                     onContextMenu={(event) => handleContextMenu(event, row.id)}
-                    className="border-b border-[#EEF2F7] text-sm transition last:border-0 hover:bg-[#F8FAFD]"
+                    className="border-b border-[#EDF2ED] text-sm transition last:border-0 hover:bg-[#F7F9F6]"
                   >
                     <td className="px-2 py-3">
                       <Select
@@ -309,7 +309,7 @@ export default function VariantForm({ variant = null, onSubmit, onCancel }) {
                         type="text"
                         value={formatPrice(formValues.price)}
                         readOnly
-                        className="w-full rounded-lg border border-[#D7DFEA] bg-[#F8FAFD] px-3 py-2 text-sm font-semibold text-[#03152B] outline-none"
+                        className="w-full rounded-lg border border-[#DFE5DF] bg-[#F7F9F6] px-3 py-2 text-sm font-semibold text-[#202923] outline-none"
                       />
                     </td>
                     <td className="px-2 py-3">
@@ -349,7 +349,7 @@ export default function VariantForm({ variant = null, onSubmit, onCancel }) {
 
           {contextMenu && (
             <div
-              className="fixed z-[9999] min-w-36 overflow-hidden rounded-lg border border-[#D7DFEA] bg-white py-1 shadow-xl"
+              className="fixed z-[9999] min-w-36 overflow-hidden rounded-lg border border-[#DFE5DF] bg-white py-1 shadow-xl"
               style={{
                 left: contextMenu.x,
                 top: contextMenu.y,
@@ -367,7 +367,7 @@ export default function VariantForm({ variant = null, onSubmit, onCancel }) {
             </div>
           )}
         </section>
-        <div className=" flex justify-end gap-3 bg-white border-[#E5EAF1] px-4 py-3">
+        <div className=" flex justify-end gap-3 bg-white border-[#DFE5DF] px-4 py-3">
           <Button type="button" variant="secondary" onClick={onCancel}>
             Cancel
           </Button>
@@ -385,13 +385,13 @@ function CardTitle({ icon, title, description, compact = false }) {
   return (
     <div>
       <div className="flex items-center gap-2">
-        <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#FFF7ED] text-[#F97316]">
+        <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#F3F5F2] text-[#345C48]">
           {icon}
         </span>
-        <h4 className="text-base font-bold text-[#03152B]">{title}</h4>
+        <h4 className="text-base font-bold text-[#202923]">{title}</h4>
       </div>
       {description && (
-        <p className={`text-sm text-[#64748B] ${compact ? "mt-1" : "mt-3"}`}>
+        <p className={`text-sm text-[#647067] ${compact ? "mt-1" : "mt-3"}`}>
           {description}
         </p>
       )}

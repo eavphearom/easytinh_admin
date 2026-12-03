@@ -72,13 +72,13 @@ export default function Navbar({
   });
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[#E2E8F0] bg-white px-4 sm:px-6">
+    <header className="sticky top-0 z-30 border-b border-[#DFE5DF] bg-white px-4 sm:px-6">
       <div className="flex h-14 items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={onMenuClick}
-            className="rounded-lg border cursor-pointer border-[#D7DFEA] p-2 text-[#64748B] lg:hidden"
+            className="rounded-lg border cursor-pointer border-[#DFE5DF] p-2 text-[#647067] lg:hidden"
             aria-label="Open sidebar"
           >
             <PanelLeftOpen size={20} />
@@ -87,7 +87,7 @@ export default function Navbar({
           <button
             type="button"
             onClick={onSidebarToggle}
-            className="hidden rounded-lg cursor-pointer border border-[#D7DFEA] p-2 text-[#64748B] transition hover:bg-[#F1F5F9] hover:text-[#03152B] lg:inline-flex"
+            className="hidden rounded-lg cursor-pointer border border-[#DFE5DF] p-2 text-[#647067] transition hover:bg-[#EDF2ED] hover:text-[#202923] lg:inline-flex"
             aria-label={isSidebarCollapsed ? "Show sidebar" : "Hide sidebar"}
             title={isSidebarCollapsed ? "Show sidebar" : "Hide sidebar"}
           >
@@ -106,7 +106,7 @@ export default function Navbar({
             <input
               type="search"
               placeholder="Search"
-              className="h-9 w-full rounded-lg border border-[#D7DFEA] bg-[#F7F9FC] pl-9 pr-3 text-sm text-[#03152B] outline-none transition placeholder:text-[#8A98AA] focus:border-[#F97316] focus:bg-white focus:ring-2 focus:ring-[#F97316]/10"
+              className="h-9 w-full rounded-lg border border-[#DFE5DF] bg-[#F3F5F2] pl-9 pr-3 text-sm text-[#202923] outline-none transition placeholder:text-[#8A98AA] focus:border-[#345C48] focus:bg-white focus:ring-2 focus:ring-[#345C48]/10"
             />
           </label> */}
         </div>
@@ -117,17 +117,17 @@ export default function Navbar({
             onClick={toggleFullscreen}
             title={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
             aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-[#475569] transition hover:bg-[#F1F5F9]"
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-[#475569] transition hover:bg-[#EDF2ED]"
           >
             {isFullscreen ? <Shrink size={19} /> : <Expand size={19} />}
           </button>
-          <div className="hidden rounded-lg px-3 py-2 text-sm font-semibold text-[#03152B] sm:block">
+          <div className="hidden rounded-lg px-3 py-2 text-sm font-semibold text-[#202923] sm:block">
             {formattedTime}
           </div>
 
           <button
             type="button"
-            className="relative rounded-lg p-2 text-[#475569] transition cursor-pointer hover:bg-[#F1F5F9]"
+            className="relative rounded-lg p-2 text-[#475569] transition cursor-pointer hover:bg-[#EDF2ED]"
             aria-label="Notifications"
           >
             <Bell size={18} />
@@ -136,7 +136,7 @@ export default function Navbar({
 
           <Link
             to="/profile"
-            className="flex items-center gap-3 rounded-lg p-1 transition hover:bg-[#F1F5F9]"
+            className="flex items-center gap-3 rounded-lg p-1 transition hover:bg-[#EDF2ED]"
           >
             {user?.profile ? (
               <img
@@ -145,15 +145,15 @@ export default function Navbar({
                 className="h-8 w-8 rounded-full object-cover"
               />
             ) : (
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FFF7ED] text-xs font-bold text-[#F97316] ring-1 ring-[#FED7AA]">
+              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F3F5F2] text-xs font-bold text-[#345C48] ring-1 ring-[#B4C8B8]">
                 {initials}
               </div>
             )}
             <div className="hidden sm:block">
-              <p className="text-xs font-semibold text-[#03152B]">
+              <p className="text-xs font-semibold text-[#202923]">
                 {displayName}
               </p>
-              <p className="text-[11px] text-[#64748B]">{displayRole}</p>
+              <p className="text-[11px] text-[#647067]">{displayRole}</p>
             </div>
           </Link>
         </div>

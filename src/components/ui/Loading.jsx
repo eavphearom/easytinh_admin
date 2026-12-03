@@ -9,7 +9,7 @@ export default function Loading({
     <div
       className={cn(
         "fixed inset-0 z-[9999] flex items-center justify-center",
-        overlay ? "bg-black/20" : "bg-[#F5F7FB]",
+        overlay ? "bg-black/0" : "bg-[#F1F4F0]",
         className
       )}
     >
@@ -22,7 +22,7 @@ export default function Loading({
 
       <span
         role="status"
-        className="box-border inline-block size-10 text-orange-500"
+        className="box-border inline-block size-10 text-[#345C48]"
         {...props}
       >
         <span

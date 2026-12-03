@@ -83,17 +83,17 @@ export default function LoginForm() {
 
   return (
     <div className="w-full max-w-md">
-      <div className="mb-5 text-center">
-        <p className="text-[10px] font-extrabold uppercase tracking-[0.28em] text-[#E96400]">
+      <div className="mb-8 text-center sm:text-left">
+        <p className="text-[10px] font-extrabold uppercase tracking-[0.28em] text-[#345C48]">
           Welcome Back
         </p>
 
-        <h1 className="mt-4 text-3xl font-michroma cursor-pointer font-bold text-[#07182E]">
+        <h1 className="mt-4 text-3xl font-michroma cursor-pointer font-bold text-[#202923]">
           Sign in
         </h1>
 
-        <p className="mt-3 text-sm leading-6 text-[#64748B]">
-          Continue to your Go Shoes account.
+        <p className="mt-3 text-sm leading-6 text-[#647067]">
+          Continue to your Easy Tinh admin account.
         </p>
       </div>
 
@@ -105,22 +105,22 @@ export default function LoginForm() {
 
       <button
         type="button"
-        className="flex h-12 w-full cursor-pointer items-center justify-center gap-3 rounded-xl border border-[#D7DFEA] bg-white text-sm font-bold text-[#07182E] transition hover:border-[#F97316]/60 hover:bg-[#FFF7ED]"
+        className="flex h-12 w-full cursor-pointer items-center justify-center gap-3 rounded-xl border border-[#DFE5DF] bg-white text-sm font-bold text-[#202923] transition hover:border-[#345C48]/60 hover:bg-[#F3F5F2]"
       >
         <img
           src={googleIcon}
           alt=""
           className="h-5 w-5 cursor-pointer object-contain"
         />
-        Continue with Google
+        Login with Google
       </button>
 
       <div className="my-7 flex items-center gap-4">
-        <div className="h-px flex-1 bg-[#E5EAF1]" />
+        <div className="h-px flex-1 bg-[#DFE5DF]" />
         <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#94A3B8]">
           Or login with email
         </span>
-        <div className="h-px flex-1 bg-[#E5EAF1]" />
+        <div className="h-px flex-1 bg-[#DFE5DF]" />
       </div>
 
       <form onSubmit={handleSubmit} noValidate className="space-y-5">
@@ -129,7 +129,7 @@ export default function LoginForm() {
           icon={Mail}
           name="email"
           type="email"
-          placeholder="hello@goshoes.com"
+          placeholder="admin@easytinh.com"
           value={form.email}
           onChange={handleChange}
           error={errors.email}
@@ -148,7 +148,7 @@ export default function LoginForm() {
             <button
               type="button"
               onClick={() => setShowPassword((current) => !current)}
-              className="absolute right-4 top-1/2 -translate-y-1/2 cursor-pointer text-[#94A3B8] transition hover:text-[#07182E]"
+              className="absolute right-4 top-1/2 -translate-y-1/2 cursor-pointer text-[#94A3B8] transition hover:text-[#202923]"
               aria-label={showPassword ? "Hide password" : "Show password"}
             >
               {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
@@ -157,17 +157,17 @@ export default function LoginForm() {
         />
 
         <div className="flex items-center justify-between text-xs">
-          <label className="flex cursor-pointer items-center gap-2 font-semibold text-[#64748B]">
+          <label className="flex cursor-pointer items-center gap-2 font-semibold text-[#647067]">
             <input
               type="checkbox"
-              className="h-4 w-4 cursor-pointer rounded border-[#ef9247] text-[#F97316] focus:ring-[#F97316]"
+              className="h-4 w-4 cursor-pointer rounded border-[#B4C8B8] text-[#345C48] focus:ring-[#345C48]"
             />
             Remember me
           </label>
 
           <button
             type="button"
-            className="cursor-pointer font-bold text-[#E96400] transition hover:text-[#C95500]"
+            className="cursor-pointer font-bold text-[#345C48] transition hover:text-[#244333]"
           >
             Forgot Password?
           </button>
@@ -176,7 +176,7 @@ export default function LoginForm() {
         <Button
           type="submit"
           loading={loading}
-          className="h-12 w-full rounded-xl bg-[#E96400] text-sm font-extrabold text-white shadow-[0_14px_28px_rgba(249,115,22,0.24)] hover:bg-[#C95500]"
+          className="h-12 w-full rounded-xl bg-[#345C48] text-sm font-extrabold text-white shadow-none hover:bg-[#244333]"
         >
           Sign In
         </Button>

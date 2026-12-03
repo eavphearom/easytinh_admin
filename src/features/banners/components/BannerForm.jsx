@@ -1,11 +1,11 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { Box } from "lucide-react";
 import Button from "../../../components/ui/Button";
 import ImageUpload from "../../../components/ui/ImageUpload";
 import Input from "../../../components/ui/Input";
-import { bannerSchema } from "../schemas/bannerSchema";
+import { createBannerSchema } from "../schemas/bannerSchema";
 
 const defaultValues = {
   title: "",
@@ -20,21 +20,21 @@ export default function BannerForm({ banner = null, onSubmit }) {
     handleSubmit,
     reset,
     setValue,
-    watch,
+    control,
     formState: { errors, isSubmitting },
   } = useForm({
-    resolver: zodResolver(bannerSchema),
+    resolver: zodResolver(createBannerSchema(Boolean(banner?.image))),
     defaultValues,
   });
 
-  const isActive = watch("is_active");
+  const isActive = useWatch({ control, name: "is_active" });
 
   useEffect(() => {
     if (banner) {
       reset({
         title: banner.title ?? "",
         subtitle: banner.subtitle ?? "",
-        image: banner.image ?? null,
+        image: null,
         is_active: banner.is_active ?? true,
       });
     } else {
@@ -42,19 +42,16 @@ export default function BannerForm({ banner = null, onSubmit }) {
     }
   }, [banner, reset]);
 
-  const handleInvalid = (errors) => {
-    console.error("Form validation failed:", errors);
-  };
   return (
     <form
-      onSubmit={handleSubmit(onSubmit, handleInvalid)}
+      onSubmit={handleSubmit(onSubmit)}
       className="space-y-5"
     >
       {/* First row: Information + Status */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
         {/* Left: Title and Subtitle */}
-        <div className="space-y-4 rounded-xl border border-[#D7DFEA] bg-white p-5 lg:col-span-2">
-          <h3 className="font-semibold text-[#03152B]">General Information</h3>
+        <div className="space-y-4 rounded-xl border border-[#DFE5DF] bg-white p-5 lg:col-span-2">
+          <h3 className="font-semibold text-[#202923]">General Information</h3>
 
           <Input
             label="Title"
@@ -72,11 +69,11 @@ export default function BannerForm({ banner = null, onSubmit }) {
         </div>
 
         {/* Banner Status */}
-        <div className="self-stretch overflow-hidden rounded-xl border border-[#D7DFEA] bg-white">
+        <div className="self-stretch overflow-hidden rounded-xl border border-[#DFE5DF] bg-white">
           {/* Header */}
-          <div className="flex items-center gap-3 border-b border-[#D7DFEA] bg-[#F7FAFF] px-4 py-4">
-            <Box size={20} className="text-[#03152B]" />
-            <h3 className="text-base font-semibold text-[#03152B]">
+          <div className="flex items-center gap-3 border-b border-[#DFE5DF] bg-[#F7FAFF] px-4 py-4">
+            <Box size={20} className="text-[#202923]" />
+            <h3 className="text-base font-semibold text-[#202923]">
               Banner Status
             </h3>
           </div>
@@ -98,13 +95,13 @@ export default function BannerForm({ banner = null, onSubmit }) {
 
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
-                  <span className="text-base text-[#03152B]">Active</span>
+                  <span className="text-base text-[#202923]">Active</span>
                   <span className="rounded-full bg-green-100 px-3 py-1 text-xs text-green-700">
                     Active
                   </span>
                 </div>
 
-                <p className="text-xs leading-6 text-[#64748B]">
+                <p className="text-xs leading-6 text-[#647067]">
                   Banner will be visible on the website.
                 </p>
               </div>
@@ -124,9 +121,9 @@ export default function BannerForm({ banner = null, onSubmit }) {
               />
 
               <div className="space-y-2">
-                <span className="text-base text-[#03152B]">Inactive</span>
+                <span className="text-base text-[#202923]">Inactive</span>
 
-                <p className="text-xs leading-6 text-[#64748B]">
+                <p className="text-xs leading-6 text-[#647067]">
                   Banner will be hidden from the website.
                 </p>
               </div>
@@ -136,13 +133,12 @@ export default function BannerForm({ banner = null, onSubmit }) {
       </div>
 
       {/* Second row: Banner Image */}
-      <div className="rounded-xl border border-[#D7DFEA] bg-white p-5">
+      <div className="rounded-xl border border-[#DFE5DF] bg-white p-5">
         <ImageUpload
           label="Banner Image"
+          existingImage={banner?.image ?? null}
           error={errors.image?.message}
           onChange={(file) => {
-            console.log("Selected image:", file);
-
             setValue("image", file, {
               shouldValidate: true,
               shouldDirty: true,

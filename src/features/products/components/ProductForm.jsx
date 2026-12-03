@@ -13,19 +13,23 @@ import Button from "../../../components/ui/Button";
 import ConfirmModal from "../../../components/ui/ConfirmModal";
 import Input from "../../../components/ui/Input";
 import Select from "../../../components/ui/Select";
-import { productSchema } from "../schemas/productSchema";
+import { productSchema, createProductSchema } from "../schemas/productSchema";
 import {
-  brandOptions,
-  categoryOptions,
+  brandOptions as defaultBrandOptions,
+  categoryOptions as defaultCategoryOptions,
   formValues,
   newVariant,
 } from "../productFormModel";
+import { departmentSelectionError } from "../../departments/departmentModel";
 import VariantForm from "./VariantForm";
 
-export default function ProductForm({ product, onSubmit, onCancel }) {
+export default function ProductForm({ product, onSubmit, onCancel, lookupOptions }) {
+  const departmentOptions = lookupOptions?.departments || [];
+  const categoryOptions = lookupOptions?.categories || defaultCategoryOptions;
+  const brandOptions = lookupOptions?.brands || defaultBrandOptions;
   const [initial] = useState(() => formValues(product));
   const methods = useForm({
-    resolver: zodResolver(productSchema),
+    resolver: zodResolver(lookupOptions ? createProductSchema : productSchema),
     defaultValues: initial,
     shouldFocusError: false,
   });
@@ -48,6 +52,8 @@ export default function ProductForm({ product, onSubmit, onCancel }) {
   );
   const [removing, setRemoving] = useState(null);
   const locked = useRef(false);
+  const department = useWatch({ control, name: "department" });
+  const departmentUnavailable = !!department && !!departmentSelectionError(department, departmentOptions);
   const status = useWatch({ control, name: "status" });
   const heading = product ? "Update Product" : "Create Product";
   const addVariant = () => {
@@ -73,6 +79,8 @@ export default function ProductForm({ product, onSubmit, onCancel }) {
   };
   async function save(values) {
     if (locked.current) return;
+    const departmentError = departmentSelectionError(values.department, departmentOptions);
+    if (departmentError) { setError("department", { message: departmentError }); return; }
     locked.current = true;
     try {
       await onSubmit(values);
@@ -100,7 +108,7 @@ export default function ProductForm({ product, onSubmit, onCancel }) {
       <form
         noValidate
         onSubmit={(event) => handleSubmit(save, invalid)(event)}
-        className="min-w-0 space-y-4 text-[#03152B]"
+        className="min-w-0 space-y-4 text-[#202923]"
       >
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
@@ -113,10 +121,10 @@ export default function ProductForm({ product, onSubmit, onCancel }) {
               </Link>
               <Link to="/products">Products</Link>
               <ChevronRight size={13} />
-              <span className="font-medium text-[#03152B]">{heading}</span>
+              <span className="font-medium text-[#202923]">{heading}</span>
             </nav>
             <h1 className="text-2xl font-semibold">{heading}</h1>
-            <p className="mt-1 text-sm text-[#64748B]">
+            <p className="mt-1 text-sm text-[#647067]">
               Add product information and manage variants, images and stock.
             </p>
           </div>
@@ -131,8 +139,8 @@ export default function ProductForm({ product, onSubmit, onCancel }) {
             </Button>
             <Button
               type="submit"
-              disabled={isSubmitting}
-              className="gap-2 !bg-[#f67818] hover:!bg-[#E96400]"
+              disabled={isSubmitting || !departmentOptions.length}
+              className="gap-2 !bg-[#345C48] hover:!bg-[#345C48]"
             >
               <Save size={16} />
               {isSubmitting ? "Saving..." : "Save Product"}
@@ -164,7 +172,7 @@ export default function ProductForm({ product, onSubmit, onCancel }) {
                 </span>
                 <div>
                   <h2 className="text-sm font-semibold">General Information</h2>
-                  <p className="text-xs text-[#64748B]">
+                  <p className="text-xs text-[#647067]">
                     Basic product details
                   </p>
                 </div>
@@ -172,7 +180,8 @@ export default function ProductForm({ product, onSubmit, onCancel }) {
               <div className="grid min-w-0 gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 <Input
                   label="Code"
-                  readOnly={!!product}
+                  readOnly={!!product || !!lookupOptions}
+                  placeholder={lookupOptions ? "Auto-generated" : ""}
                   {...register("code")}
                   error={errors.code?.message}
                 />
@@ -181,6 +190,17 @@ export default function ProductForm({ product, onSubmit, onCancel }) {
                   {...register("name")}
                   error={errors.name?.message}
                 />
+                <div className="min-w-0">
+                  <Controller control={control} name="department" render={({ field }) => (
+                    <Select {...field} label="Department *" placeholder="Select department"
+                      options={departmentUnavailable
+                        ? [...departmentOptions, { value: department, label: (product?.department_name || department) + " (Unavailable)" }]
+                        : departmentOptions}
+                      error={errors.department?.message} disabled={!departmentOptions.length} />
+                  )} />
+                  {departmentUnavailable && <p role="alert" className="mt-1 text-xs text-red-600">This department is unavailable. Select an active department before saving.</p>}
+                  {!departmentOptions.length && <p role="status" className="mt-1 text-xs text-[#647067]">No active departments. <Link className="underline" to="/departments">Create or activate a department</Link> to continue.</p>}
+                </div>
                 <Controller
                   control={control}
                   name="category"
@@ -216,7 +236,7 @@ export default function ProductForm({ product, onSubmit, onCancel }) {
                 id="product-description"
                 {...register("description")}
                 rows={3}
-                className="w-full resize-y rounded-lg border border-[#D7DFEA] p-3 text-sm outline-none focus:border-[#267BFA] focus:ring-2 focus:ring-blue-100"
+                className="w-full resize-y rounded-lg border border-[#DFE5DF] p-3 text-sm outline-none focus:border-[#267BFA] focus:ring-2 focus:ring-blue-100"
               />
               {errors.description && (
                 <p className="text-xs text-red-600">
@@ -225,7 +245,7 @@ export default function ProductForm({ product, onSubmit, onCancel }) {
               )}
             </div>
             <div className="overflow-hidden rounded-lg border border-[#D7E2EF]">
-              <h2 className="flex items-center gap-2 border-b border-[#E5EAF1] bg-[#F5F8FC] p-3 text-sm font-semibold">
+              <h2 className="flex items-center gap-2 border-b border-[#DFE5DF] bg-[#F5F8FC] p-3 text-sm font-semibold">
                 <Box size={18} />
                 Product Status
               </h2>
@@ -261,7 +281,7 @@ export default function ProductForm({ product, onSubmit, onCancel }) {
                           </span>
                         )}
                       </span>
-                      <span className="mt-1 block text-xs leading-5 text-[#64748B]">
+                      <span className="mt-1 block text-xs leading-5 text-[#647067]">
                         {value === "Active"
                           ? "Product will be visible on the website."
                           : "Product will be hidden on the website."}
@@ -275,12 +295,12 @@ export default function ProductForm({ product, onSubmit, onCancel }) {
           <section className="min-w-0 rounded-lg border border-[#D7E2EF] bg-white p-3 sm:p-4">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <span className="rounded-lg bg-[#FFF0DC] p-2 text-[#E96400]">
+                <span className="rounded-lg bg-[#EDF2ED] p-2 text-[#345C48]">
                   <Package size={21} />
                 </span>
                 <div>
                   <h2 className="text-sm font-semibold">Variants</h2>
-                  <p className="mt-0.5 text-xs leading-5 text-[#64748B]">
+                  <p className="mt-0.5 text-xs leading-5 text-[#647067]">
                     Add different colors with their own images, cost, price and
                     stock.
                   </p>
@@ -289,7 +309,7 @@ export default function ProductForm({ product, onSubmit, onCancel }) {
               <button
                 type="button"
                 onClick={addVariant}
-                className="flex cursor-pointer items-center gap-2 rounded-md border border-[#fa8c26] px-3 py-2 text-sm font-medium text-[#fa8c26] hover:bg-[#fdf8f4]"
+                className="flex cursor-pointer items-center gap-2 rounded-md border border-[#345C48] px-3 py-2 text-sm font-medium text-[#345C48] hover:bg-[#fdf8f4]"
               >
                 <Plus size={17} />
                 New Variant
@@ -301,7 +321,7 @@ export default function ProductForm({ product, onSubmit, onCancel }) {
               </p>
             )}
             {!fields.length && (
-              <p className="py-5 text-sm text-[#64748B]">
+              <p className="py-5 text-sm text-[#647067]">
                 No variant details are available. Add a variant to continue.
               </p>
             )}
@@ -310,6 +330,7 @@ export default function ProductForm({ product, onSubmit, onCancel }) {
                 <VariantForm
                   key={field.formKey}
                   index={index}
+                  lookupOptions={lookupOptions}
                   expanded={expanded.has(field.clientId)}
                   onToggle={() =>
                     setExpanded((current) => {
@@ -338,7 +359,7 @@ export default function ProductForm({ product, onSubmit, onCancel }) {
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="gap-2 !bg-[#E96400] hover:!bg-[#E96400]"
+            className="gap-2 !bg-[#345C48] hover:!bg-[#345C48]"
           >
             <Save size={16} />
             {isSubmitting ? "Saving..." : "Save Product"}

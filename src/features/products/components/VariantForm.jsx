@@ -12,7 +12,7 @@ import Select from "../../../components/ui/Select";
 import MultiImageUpload, {
   UploadImagePreview,
 } from "../../../components/ui/MultiImageUpload";
-import { colorOptions } from "../productFormModel";
+import { colorOptions as defaultColorOptions } from "../productFormModel";
 import VariantStock from "./VariantStock";
 
 export default function VariantForm({
@@ -21,7 +21,9 @@ export default function VariantForm({
   onToggle,
   onRemove,
   onDefault,
+  lookupOptions,
 }) {
+  const colorOptions = lookupOptions?.colors || defaultColorOptions;
   const {
     control,
     register,
@@ -62,13 +64,13 @@ export default function VariantForm({
             <span className="block text-sm font-semibold">
               Variant {index + 1}
             </span>
-            <span className="block text-xs text-[#64748B]">
-              {variant.color || "Select color"}
+            <span className="block text-xs text-[#647067]">
+              {colorOptions.find(option => option.value === variant.color)?.label || variant.color || "Select color"}
             </span>
           </span>
         </button>
         {variant.is_default ? (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF0DC] px-2.5 py-1 text-xs font-medium text-[#E96400]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EDF2ED] px-2.5 py-1 text-xs font-medium text-[#345C48]">
             <Star size={13} fill="currentColor" />
             Default Display
           </span>
@@ -76,7 +78,7 @@ export default function VariantForm({
           <button
             type="button"
             onClick={onDefault}
-            className="cursor-pointer rounded-md border border-[#D7DFEA] bg-white px-2.5 py-1 text-xs text-[#405C80]"
+            className="cursor-pointer rounded-md border border-[#DFE5DF] bg-white px-2.5 py-1 text-xs text-[#405C80]"
           >
             Set Default
           </button>
@@ -128,14 +130,15 @@ export default function VariantForm({
         }
       >
         <div className="min-h-0 overflow-hidden">
-          <div className="m-2 mt-0 grid min-w-0 divide-y divide-[#E5EAF1] rounded-lg border border-[#E5EAF1] bg-white lg:grid-cols-2 lg:divide-y-0 xl:grid-cols-[0.9fr_1fr_1.1fr]">
-            <section className="min-w-0 p-4 lg:border-r lg:border-[#E5EAF1]">
+          <div className="m-2 mt-0 grid min-w-0 divide-y divide-[#DFE5DF] rounded-lg border border-[#DFE5DF] bg-white lg:grid-cols-2 lg:divide-y-0 xl:grid-cols-[0.9fr_1fr_1.1fr]">
+            <section className="min-w-0 p-4 lg:border-r lg:border-[#DFE5DF]">
               <Heading icon={Tag} title="Variant Information" />
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Input
-                  label="Variant Code *"
+                  label={lookupOptions ? "Variant Code" : "Variant Code *"}
                   {...register(name + ".code")}
-                  readOnly={variant.is_default}
+                  readOnly={!!lookupOptions || variant.is_default}
+                  placeholder={lookupOptions ? "Auto-generated" : ""}
                   error={error?.code?.message}
                 />
                 <Controller
@@ -178,7 +181,7 @@ export default function VariantForm({
                 />
               </div>
             </section>
-            <section className="min-w-0 p-4 xl:border-r xl:border-[#E5EAF1]">
+            <section className="min-w-0 p-4 xl:border-r xl:border-[#DFE5DF]">
               <Heading
                 icon={ImagePlus}
                 title="Variant Images"
@@ -201,14 +204,14 @@ export default function VariantForm({
                 />
               </div>
             </section>
-            <section className="min-w-0 p-4 lg:col-span-2 lg:border-t lg:border-[#E5EAF1] xl:col-span-1 xl:border-t-0">
+            <section className="min-w-0 p-4 lg:col-span-2 lg:border-t lg:border-[#DFE5DF] xl:col-span-1 xl:border-t-0">
               <Heading
                 icon={Database}
                 title="Stock by Size"
                 description="Manage quantity and low-stock alerts."
               />
               <div className="mt-3">
-                <VariantStock index={index} />
+                <VariantStock index={index} sizeOptions={lookupOptions?.sizes} />
               </div>
             </section>
           </div>
@@ -227,7 +230,7 @@ function Heading({ icon: Icon, title, description }) {
       <div>
         <h3 className="text-sm font-semibold">{title}</h3>
         {description && (
-          <p className="mt-0.5 text-xs leading-5 text-[#64748B]">
+          <p className="mt-0.5 text-xs leading-5 text-[#647067]">
             {description}
           </p>
         )}

@@ -91,10 +91,10 @@ const MultiSelect = forwardRef(function MultiSelect({
         onBlur={onBlur}
         disabled={disabled}
         aria-labelledby={label ? labelId : undefined}
-        className={`flex min-h-9 w-full items-center justify-between gap-2 rounded-lg border bg-white px-3 py-1.5 text-left text-sm outline-none transition disabled:cursor-not-allowed disabled:bg-[#F1F5F9] ${
+        className={`flex min-h-9 w-full items-center justify-between gap-2 rounded-lg border bg-white px-3 py-1.5 text-left text-sm outline-none transition disabled:cursor-not-allowed disabled:bg-[#EDF2ED] ${
           error
             ? "border-red-500"
-            : "border-[#D7DFEA] focus:border-[#F97316] focus:ring-2 focus:ring-[#F97316]/10"
+            : "border-[#DFE5DF] focus:border-[#345C48] focus:ring-2 focus:ring-[#345C48]/10"
         } ${className}`}
       >
         <span className="flex min-w-0 flex-1 flex-wrap gap-1.5">
@@ -104,7 +104,7 @@ const MultiSelect = forwardRef(function MultiSelect({
             selectedOptions.map((option) => (
               <span
                 key={option.value}
-                className="inline-flex items-center gap-1 rounded-md bg-[#FFF7ED] px-2 py-1 text-xs font-semibold text-[#F97316]"
+                className="inline-flex items-center gap-1 rounded-md bg-[#F3F5F2] px-2 py-1 text-xs font-semibold text-[#345C48]"
               >
                 {option.label}
                 <span
@@ -121,7 +121,7 @@ const MultiSelect = forwardRef(function MultiSelect({
                       removeOption(option.value);
                     }
                   }}
-                  className="rounded-full hover:bg-[#FED7AA]"
+                  className="rounded-full hover:bg-[#B4C8B8]"
                   aria-label={`Remove ${option.label}`}
                 >
                   <X size={12} />
@@ -133,14 +133,14 @@ const MultiSelect = forwardRef(function MultiSelect({
 
         <ChevronDown
           size={16}
-          className={`shrink-0 text-[#64748B] transition-transform ${
+          className={`shrink-0 text-[#647067] transition-transform ${
             isOpen ? "rotate-180" : ""
           }`}
         />
       </button>
 
       {isOpen && (
-        <div className="absolute left-0 right-0 top-full z-50 mt-2 max-h-56 overflow-y-auto rounded-lg border border-[#D7DFEA] bg-white shadow-lg animate-[dropdownIn_160ms_cubic-bezier(0.16,1,0.3,1)]">
+        <div className="absolute left-0 right-0 top-full z-50 mt-2 max-h-56 overflow-y-auto rounded-lg border border-[#DFE5DF] bg-white shadow-lg animate-[dropdownIn_160ms_cubic-bezier(0.16,1,0.3,1)]">
           {options.map((option) => {
             const isSelected = selectedValues.includes(option.value);
 
@@ -151,16 +151,16 @@ const MultiSelect = forwardRef(function MultiSelect({
                 onClick={() => toggleOption(option.value)}
                 className={`flex w-full items-center justify-between px-3 py-2 text-left text-sm transition ${
                   isSelected
-                    ? "bg-[#FFF7ED] text-[#F97316]"
-                    : "text-[#03152B] hover:bg-[#F7F9FC]"
+                    ? "bg-[#F3F5F2] text-[#345C48]"
+                    : "text-[#202923] hover:bg-[#F3F5F2]"
                 }`}
               >
                 {option.label}
                 <span
                   className={`flex h-4 w-4 items-center justify-center rounded border ${
                     isSelected
-                      ? "border-[#F97316] bg-[#F97316] text-white"
-                      : "border-[#CBD5E1]"
+                      ? "border-[#345C48] bg-[#345C48] text-white"
+                      : "border-[#C8D3CA]"
                   }`}
                 >
                   {isSelected && <Check size={12} />}

@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Michroma&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700;750;800&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -7,17 +7,17 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --font-primary: "Inter", sans-serif;
-  --font-heading: "Montserrat", sans-serif;
-  --font-display: "Poppins", sans-serif;
-  --font-michroma: "Michroma", sans-serif;
+  --font-primary: "DM Sans", Arial, sans-serif;
+  --font-heading: "DM Sans", Arial, sans-serif;
+  --font-display: "DM Sans", Arial, sans-serif;
+  --font-michroma: "DM Sans", Arial, sans-serif;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
+  --primary: #345C48;
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
@@ -28,7 +28,7 @@
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --ring: #345C48;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -95,6 +95,16 @@ body {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
+}
+
+@keyframes modalOverlayOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes modalDropOut {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-10px) scale(0.98); }
 }
 
 @theme inline {
@@ -185,3 +195,34 @@ body {
     @apply font-sans;
   }
 }
+
+/* Match the Easy Tinh storefront authentication typography and controls. */
+.auth-shell input { border-radius: 4px; font-size: 16px; }
+.auth-shell button { border-radius: 4px; }
+.auth-shell input[type="checkbox"] { accent-color: #345C48; }
+body { -webkit-font-smoothing: antialiased; }
+::selection { background: #DCE9DC; color: #202923; }
+
+/* Shared notification cards, matching the storefront shopping notices. */
+.admin-notice{pointer-events:auto;width:min(410px,calc(100vw - 32px));border:1px solid #dee7dc;background:#fff;border-radius:16px;box-shadow:0 15px 50px #20292326;overflow:hidden;color:#202923}
+.admin-notice-main{position:relative;display:flex;align-items:flex-start;gap:12px;padding:20px 38px 18px 18px}
+.admin-notice-symbol{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;color:#345c48;background:#eaf2e9}
+.admin-notice--error .admin-notice-symbol{color:#b54747;background:#faeded}
+.admin-notice--loading .admin-notice-symbol,.admin-notice--blank .admin-notice-symbol{color:#526879;background:#edf2f7}
+.admin-notice-copy{min-width:0;flex:1;overflow-wrap:anywhere}
+.admin-notice-copy>p{font-size:13px;font-weight:650;line-height:1.5}
+.admin-notice-copy>div{font-size:12px;line-height:1.65;color:#647067;margin-top:4px;white-space:pre-line}
+.admin-notice-dismiss{position:absolute;right:7px;top:7px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;color:#647067;cursor:pointer;transition:background .2s}
+.admin-notice-dismiss:hover{background:#f1f5ef}
+.admin-notice-dismiss:focus-visible{outline:2px solid #345c48;outline-offset:2px}
+.admin-notice-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:#f6f8f4;font-size:11px;color:#647067}
+.admin-notice-footer>span:last-child{font-weight:600;color:#345c48;white-space:nowrap}
+.admin-notice-progress{height:2px;background:#aec6b0;transform-origin:left;animation:adminNoticeProgress linear forwards}
+.admin-notice--error .admin-notice-progress{background:#d8aaaa}
+.admin-notice:hover .admin-notice-progress{animation-play-state:paused}
+.admin-notice-enter{animation:adminNoticeIn .36s cubic-bezier(.2,.8,.2,1) both}
+.admin-notice-exit{animation:adminNoticeOut .2s ease-in both}
+@keyframes adminNoticeIn{from{opacity:0;transform:translateY(-14px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes adminNoticeOut{to{opacity:0;transform:translateX(30px) scale(.98)}}
+@keyframes adminNoticeProgress{to{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){.admin-notice-enter,.admin-notice-exit{animation:none}.admin-notice-exit{opacity:0}.admin-notice-progress{animation:none}}

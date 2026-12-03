@@ -1,3 +1,4 @@
+import Button from "./Button";
 import Select from "./Select";
 
 const perPageOptions = [
@@ -24,7 +25,7 @@ export default function TablePagination({
   const changePerPage = onPerPageChange || handlePerPageChange;
 
   return (
-    <div className="flex flex-col gap-3 border-t border-[#E5EAF1] px-4 py-3 text-sm text-[#64748B] lg:flex-row lg:items-center lg:justify-between">
+    <div className="flex flex-col gap-3 border-t border-[#DFE5DF] px-4 py-3 text-sm text-[#647067] lg:flex-row lg:items-center lg:justify-between">
       <p>
         Showing {firstItem} to {lastItem} of {totalItems} {label}
       </p>
@@ -32,7 +33,7 @@ export default function TablePagination({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-end">
         {changePerPage && (
           <div className="flex items-center gap-2">
-            <span className="whitespace-nowrap text-xs font-medium text-[#64748B]">
+            <span className="whitespace-nowrap text-xs font-medium text-[#647067]">
               Rows per page
             </span>
             <div className="w-20">
@@ -47,36 +48,44 @@ export default function TablePagination({
         )}
 
         <div className="flex items-center gap-1">
-          <button
+          <Button
             type="button"
             disabled={page === 1}
             onClick={() => onPageChange(page - 1)}
-            className="cursor-pointer rounded-lg px-3 py-2 font-medium transition hover:bg-[#F1F5F9] disabled:cursor-not-allowed disabled:opacity-40"
+            variant="plain"
+            size="sm"
+            className="!font-medium hover:bg-[#EDF2ED] disabled:opacity-40"
           >
             Previous
-          </button>
+          </Button>
           {pages.map((pageNumber) => (
-            <button
+            <Button
               key={pageNumber}
+              variant="plain"
+              size="iconSm"
+              aria-label={"Page " + pageNumber}
+              aria-current={page === pageNumber ? "page" : undefined}
               type="button"
               onClick={() => onPageChange(pageNumber)}
               className={`h-8 w-8 cursor-pointer rounded-lg text-sm font-semibold transition ${
                 page === pageNumber
-                  ? "bg-[#ef6a2c] text-white"
-                  : "hover:bg-[#ef6a2c]"
+                  ? "bg-[#345C48] text-white"
+                  : "hover:bg-[#345C48]  hover:text-white"
               }`}
             >
               {pageNumber}
-            </button>
+            </Button>
           ))}
-          <button
+          <Button
             type="button"
             disabled={page === totalPages || totalPages === 0}
             onClick={() => onPageChange(page + 1)}
-            className="cursor-pointer rounded-lg px-3 py-2 font-medium transition hover:bg-[#F1F5F9] disabled:cursor-not-allowed disabled:opacity-40"
+            variant="plain"
+            size="sm"
+            className="!font-medium hover:bg-[#EDF2ED] disabled:opacity-40"
           >
             Next
-          </button>
+          </Button>
         </div>
       </div>
     </div>

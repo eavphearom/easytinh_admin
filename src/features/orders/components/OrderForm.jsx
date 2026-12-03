@@ -95,13 +95,13 @@ export default function OrderForm({ order = null, onSubmit }) {
       </div>
 
       <div>
-        <label className="mb-1 block text-sm font-semibold text-[#03152B]">
+        <label className="mb-1 block text-sm font-semibold text-[#202923]">
           Note
         </label>
         <textarea
           {...register("note")}
           placeholder="Enter order note"
-          className="w-full rounded-lg border border-[#D7DFEA] bg-white p-3 text-sm outline-none focus:border-[#F97316] focus:ring-2 focus:ring-[#F97316]/10"
+          className="w-full rounded-lg border border-[#DFE5DF] bg-white p-3 text-sm outline-none focus:border-[#345C48] focus:ring-2 focus:ring-[#345C48]/10"
           rows={3}
         />
       </div>

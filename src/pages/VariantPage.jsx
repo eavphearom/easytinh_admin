@@ -73,10 +73,10 @@ export default function VariantPage() {
     <div className="space-y-5">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-[28px] font-bold tracking-tight text-[#03152B]">
+          <h1 className="text-[28px] font-bold tracking-tight text-[#202923]">
             Variants
           </h1>
-          <p className="mt-1 text-sm text-[#64748B]">
+          <p className="mt-1 text-sm text-[#647067]">
             Manage product variant combinations for color, size, price, and
             stock
           </p>

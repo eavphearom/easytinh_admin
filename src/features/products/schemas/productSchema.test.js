@@ -5,7 +5,7 @@ import { formValues, listProduct } from "../productFormModel.js";
 
 function product() {
   return {
-    id: 42, name: "Runner", code: "RUN-1", category: "Shoes", brand: "Nike", status: "Active", description: "",
+    id: 42, name: "Runner", code: "RUN-1", department: "3", category: "Shoes", brand: "Nike", status: "Active", description: "",
     variants: [{
       id: 71, clientId: "variant-71", code: "RUN-BLK", color: "Black", cost: "75", price: "120", is_default: true,
       images: [{ id: 91, url: "/existing-shoe.png", is_primary: true }],

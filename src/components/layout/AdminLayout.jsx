@@ -8,7 +8,7 @@ export default function AdminLayout() {
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#F5F7FB] text-[#03152B]">
+    <div className="min-h-screen bg-[#F1F4F0] text-[#202923]">
       <Sidebar
         isOpen={isSidebarOpen}
         isCollapsed={isSidebarCollapsed}

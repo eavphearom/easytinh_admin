@@ -1,3 +1,4 @@
+import Button from "../../../components/ui/Button";
 import { Edit2, Eye, Image, Search, Trash2 } from "lucide-react";
 import Input from "../../../components/ui/Input";
 import Select from "../../../components/ui/Select";
@@ -26,8 +27,8 @@ export default function VariantList({
   const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
 
   return (
-    <div className="rounded-lg border border-[#D7DFEA] bg-white shadow-sm">
-      <div className="border-b border-[#E5EAF1] p-4">
+    <div className="rounded-lg border border-[#DFE5DF] bg-white shadow-sm">
+      <div className="border-b border-[#DFE5DF] p-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative w-full sm:w-72">
             <Search
@@ -56,7 +57,7 @@ export default function VariantList({
       <div className="overflow-x-auto">
         <table className="w-full min-w-[900px]">
           <thead>
-            <tr className="border-b border-[#E5EAF1] bg-[#F8FAFD] text-left text-[11px] font-semibold uppercase tracking-wide text-[#64748B]">
+            <tr className="border-b border-[#DFE5DF] bg-[#F7F9F6] text-left text-[11px] font-semibold uppercase tracking-wide text-[#647067]">
               <th className="w-12 px-4 py-3">
                 <input type="checkbox" aria-label="Select all variants" />
               </th>
@@ -74,44 +75,44 @@ export default function VariantList({
             {variants.map((variant) => (
               <tr
                 key={variant.id}
-                className="border-b border-[#EEF2F7] text-sm transition last:border-0 hover:bg-[#F8FAFD]"
+                className="border-b border-[#EDF2ED] text-sm transition last:border-0 hover:bg-[#F7F9F6]"
               >
                 <td className="px-4 py-3">
                   <input type="checkbox" aria-label={`Select ${variant.sku}`} />
                 </td>
-               
+
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#FFF7ED] text-[#F97316]">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#F3F5F2] text-[#345C48]">
                       <Image size={18} />
                     </div>
                     <div>
-                      <p className="font-semibold text-[#03152B]">
+                      <p className="font-semibold text-[#202923]">
                         {variant.product}
                       </p>
                     </div>
                   </div>
                 </td>
 
-                <td className="px-4 py-3 text-[#64748B]">{variant.sku}</td>
+                <td className="px-4 py-3 text-[#647067]">{variant.sku}</td>
                 <td className="px-4 py-3">
-                  <div className="flex items-center gap-2 text-[#03152B]">
+                  <div className="flex items-center gap-2 text-[#202923]">
                     <span
-                      className="h-5 w-5 rounded-full border border-[#D7DFEA]"
+                      className="h-5 w-5 rounded-full border border-[#DFE5DF]"
                       style={{ backgroundColor: variant.colorCode }}
                     />
                     {variant.color}
                   </div>
                 </td>
                 <td className="px-4 py-3">
-                  <span className="inline-flex rounded-md border border-[#D7DFEA] bg-[#F8FAFD] px-2.5 py-1 text-sm font-semibold text-[#03152B]">
+                  <span className="inline-flex rounded-md border border-[#DFE5DF] bg-[#F7F9F6] px-2.5 py-1 text-sm font-semibold text-[#202923]">
                     {variant.size}
                   </span>
                 </td>
-                <td className="px-4 py-3 font-semibold text-[#03152B]">
+                <td className="px-4 py-3 font-semibold text-[#202923]">
                   ${variant.price}
                 </td>
-                <td className="px-4 py-3 text-[#03152B]">{variant.stock}</td>
+                <td className="px-4 py-3 text-[#202923]">{variant.stock}</td>
                 <td className="px-4 py-3">
                   <StatusBadge status={variant.status} />
                 </td>
@@ -151,7 +152,7 @@ function StatusBadge({ status }) {
       className={`inline-flex rounded-md px-2 py-1 text-xs font-semibold ${
         status === "Active"
           ? "bg-[#DCFCE7] text-[#15803D]"
-          : "bg-[#F1F5F9] text-[#64748B]"
+          : "bg-[#EDF2ED] text-[#647067]"
       }`}
     >
       {status}
@@ -162,36 +163,34 @@ function StatusBadge({ status }) {
 function Actions({ item, onView, onEdit, onDelete }) {
   return (
     <div className="flex justify-end gap-1">
-      <button
+      <Button
         type="button"
         onClick={() => onView(item)}
-        className="cursor-pointer rounded-lg p-2 text-[#64748B] transition hover:bg-[#FFF7ED] hover:text-[#F97316]"
+        variant="ghostBrand" size="iconSm"
         aria-label={`View ${item.sku}`}
       >
         <Eye size={15} />
-      </button>
-      <button
+      </Button>
+      <Button
         type="button"
         onClick={() => onEdit(item)}
-        className="cursor-pointer rounded-lg p-2 text-[#64748B] transition hover:bg-[#FFF7ED] hover:text-[#F97316]"
+        variant="ghostBrand" size="iconSm"
         aria-label={`Edit ${item.sku}`}
       >
         <Edit2 size={15} />
-      </button>
-      <button
+      </Button>
+      <Button
         type="button"
         onClick={() => onDelete(item)}
-        className="cursor-pointer rounded-lg p-2 text-[#64748B] transition hover:bg-red-50 hover:text-red-600"
+        variant="ghostDanger" size="iconSm"
         aria-label={`Delete ${item.sku}`}
       >
         <Trash2 size={15} />
-      </button>
+      </Button>
     </div>
   );
 }
 
-function Footer({
-  ...props
-}) {
+function Footer({ ...props }) {
   return <TablePagination {...props} />;
 }

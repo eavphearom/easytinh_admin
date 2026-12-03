@@ -12,7 +12,7 @@ export default function NotFoundPage() {
           404
         </p>
 
-        <h1 className="-mt-4 text-2xl font-bold text-[#03152B] sm:text-3xl">
+        <h1 className="-mt-4 text-2xl font-bold text-[#202923] sm:text-3xl">
           Page Not Found
         </h1>
 

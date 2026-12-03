@@ -11,7 +11,7 @@ export default function AuthInput({
     <div>
       <label
         htmlFor={props.name}
-        className="mb-2 block text-xs font-bold uppercase tracking-[0.14em] text-[#07182E]"
+        className="mb-2 block text-sm font-medium text-[#202923]"
       >
         {label}
       </label>
@@ -28,14 +28,14 @@ export default function AuthInput({
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${props.name}-error` : undefined}
           className={`
-            h-12 w-full rounded-xl border bg-[#FBFCFE] pl-11 pr-4
+            h-12 w-full rounded-xl border bg-[#FAFBF9] pl-11 pr-4
             text-sm font-medium text-[#3b3c3d] outline-none transition
             placeholder:font-medium placeholder:text-[#94A3B8]
             ${rightControl ? "pr-11" : ""}
             ${
               error
                 ? "border-red-500 focus:border-red-500 focus:ring-4 focus:ring-red-500/10"
-                : "border-[#D7DFEA] focus:border-[#F97316] focus:bg-white focus:ring-4 focus:ring-[#F97316]/10"
+                : "border-[#DFE5DF] focus:border-[#345C48] focus:bg-white focus:ring-4 focus:ring-[#345C48]/10"
             }
             ${className}
           `}

@@ -1,82 +1,23 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import Button from "../../../components/ui/Button";
 import Input from "../../../components/ui/Input";
-import Select from "../../../components/ui/Select";
-import { userRoleSchema } from "../schemas/userRoleSchema";
-
-const roleOptions = ["Super Admin", "Manager", "Staff"].map((role) => ({
-  value: role,
-  label: role,
-}));
-
-const statusOptions = [
-  { value: "Active", label: "Active" },
-  { value: "Inactive", label: "Inactive" },
-];
-
-export default function UserRoleForm({ user = null, onSubmit }) {
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors, isSubmitting },
-  } = useForm({
-    resolver: zodResolver(userRoleSchema),
-    defaultValues: {
-      name: "",
-      email: "",
-      role: "Staff",
-      status: "Active",
-    },
+import { createUserRoleSchema } from "../schemas/userRoleSchema";
+export default function UserRoleForm({ user, onSubmit, roleOptions = [], pending }) {
+  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm({
+    resolver: zodResolver(createUserRoleSchema(Boolean(user))),
+    defaultValues: { name: user?.name || "", email: user?.email || "", phone: user?.phone || "", role: user?.role || "", password: "" },
   });
-
-  useEffect(() => {
-    if (user) {
-      reset({
-        name: user.name,
-        email: user.email,
-        role: user.role,
-        status: user.status,
-      });
-    }
-  }, [user, reset]);
-
-  return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-      <Input
-        label="Name"
-        placeholder="Enter name"
-        error={errors.name?.message}
-        {...register("name")}
-      />
-      <Input
-        label="Email"
-        type="email"
-        placeholder="Enter email"
-        error={errors.email?.message}
-        {...register("email")}
-      />
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Select
-          label="Role"
-          options={roleOptions}
-          error={errors.role?.message}
-          {...register("role")}
-        />
-        <Select
-          label="Status"
-          options={statusOptions}
-          error={errors.status?.message}
-          {...register("status")}
-        />
-      </div>
-      <div className="flex justify-end">
-        <Button type="submit" loading={isSubmitting}>
-          Save User
-        </Button>
-      </div>
-    </form>
-  );
+  return <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+    <fieldset disabled={pending || isSubmitting} className="space-y-4">
+      <Input label="Name" error={errors.name?.message} {...register("name")} />
+      <Input label="Email" type="email" error={errors.email?.message} {...register("email")} />
+      <Input label="Phone" type="tel" error={errors.phone?.message} {...register("phone")} />
+      <label className="block">Role<select className="block w-full rounded border p-2" {...register("role")}>
+        <option value="">Select role</option>{roleOptions.map(role => <option key={role.value} value={role.value}>{role.label}</option>)}
+      </select></label>{errors.role && <p className="text-sm text-red-600">{errors.role.message}</p>}
+      <Input label={user ? "New password (leave blank to keep current)" : "Password"} type="password" autoComplete="new-password" error={errors.password?.message} {...register("password")} />
+      <Button type="submit" loading={pending || isSubmitting}>Save User</Button>
+    </fieldset>
+  </form>;
 }

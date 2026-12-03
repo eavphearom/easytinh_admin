@@ -1,3 +1,4 @@
+import Button from "../../../components/ui/Button";
 import { Edit2, Image, Search, Trash2 } from "lucide-react";
 import Input from "../../../components/ui/Input";
 import Select from "../../../components/ui/Select";
@@ -26,8 +27,8 @@ export default function BannerList({
   const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
 
   return (
-    <div className="rounded-lg border border-[#D7DFEA] bg-white shadow-sm">
-      <div className="border-b border-[#E5EAF1] p-4">
+    <div className="rounded-lg border border-[#DFE5DF] bg-white shadow-sm">
+      <div className="border-b border-[#DFE5DF] p-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative w-full sm:w-72">
             <Search
@@ -56,7 +57,7 @@ export default function BannerList({
       <div className="overflow-x-auto">
         <table className="w-full min-w-[860px]">
           <thead>
-            <tr className="border-b border-[#E5EAF1] bg-[#F8FAFD] text-left text-[11px] font-semibold uppercase tracking-wide text-[#64748B]">
+            <tr className="border-b border-[#DFE5DF] bg-[#F7F9F6] text-left text-[11px] font-semibold uppercase tracking-wide text-[#647067]">
               {/* <th className="w-12 px-4 py-3">
                 <input type="checkbox" aria-label="Select all banners" />
               </th> */}
@@ -72,7 +73,7 @@ export default function BannerList({
             {banners.map((banner, index) => (
               <tr
                 key={banner.id}
-                className="border-b border-[#EEF2F7] text-sm transition last:border-0 hover:bg-[#F8FAFD]"
+                className="border-b border-[#EDF2ED] text-sm transition last:border-0 hover:bg-[#F7F9F6]"
               >
                 {/* <td className="px-4 py-3">
                   <input
@@ -80,11 +81,11 @@ export default function BannerList({
                     aria-label={`Select ${banner.title}`}
                   />
                 </td> */}
-                <td className="px-4 py-3 text-[#64748B]">
+                <td className="px-4 py-3 text-[#647067]">
                   {startIndex + index + 1}
                 </td>
                 <td className="px-4 py-3">
-                  <div className="flex h-12 w-20 items-center justify-center overflow-hidden rounded-lg bg-[#FFF7ED]">
+                  <div className="flex h-12 w-20 items-center justify-center overflow-hidden rounded-lg bg-[#F3F5F2]">
                     {banner.image ? (
                       <img
                         src={banner.image}
@@ -93,15 +94,15 @@ export default function BannerList({
                         loading="lazy"
                       />
                     ) : (
-                      <Image size={18} className="text-[#F97316]" />
+                      <Image size={18} className="text-[#345C48]" />
                     )}
                   </div>
                 </td>
                 <td className="px-4 py-3">
-                  <p className="font-semibold text-[#03152B]">{banner.title}</p>
+                  <p className="font-semibold text-[#202923]">{banner.title}</p>
                 </td>
-                <td className="px-4 py-3 text-[#64748B]">
-                  <p className="mt-1 max-w-xs truncate text-xs text-[#64748B]">
+                <td className="px-4 py-3 text-[#647067]">
+                  <p className="mt-1 max-w-xs truncate text-xs text-[#647067]">
                     {banner.subtitle || "-"}
                   </p>
                 </td>
@@ -151,22 +152,22 @@ function StatusBadge({ isActive }) {
 function Actions({ item, onEdit, onDelete }) {
   return (
     <div className="flex justify-end gap-1">
-      <button
+      <Button
         type="button"
         onClick={() => onEdit(item)}
-        className="cursor-pointer rounded-lg p-2 text-[#64748B] transition hover:bg-[#FFF7ED] hover:text-[#F97316]"
+        variant="ghostBrand" size="iconSm"
         aria-label={`Edit ${item.title}`}
       >
         <Edit2 size={15} />
-      </button>
-      <button
+      </Button>
+      <Button
         type="button"
         onClick={() => onDelete(item)}
-        className="cursor-pointer rounded-lg p-2 text-[#64748B] transition hover:bg-red-50 hover:text-red-600"
+        variant="ghostDanger" size="iconSm"
         aria-label={`Delete ${item.title}`}
       >
         <Trash2 size={15} />
-      </button>
+      </Button>
     </div>
   );
 }

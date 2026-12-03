@@ -1,46 +1,9 @@
-import { ShoppingBag } from "lucide-react";
-
-export default function BrandLogo({
-  size = "md",
-  className = "",
-  textClassName = "",
-  shoesClassName = "",
-}) {
-  const sizes = {
-    sm: {
-      text: "text-xl",
-      iconBox: "h-7 w-7 rounded-lg",
-      icon: 17,
-    },
-    md: {
-      text: "text-2xl",
-      iconBox: "h-8 w-8 rounded-lg",
-      icon: 19,
-    },
-    lg: {
-      text: "text-4xl",
-      iconBox: "h-11 w-11 rounded-xl",
-      icon: 26,
-    },
-  };
-  const currentSize = sizes[size] || sizes.md;
-
+export default function BrandLogo({ size = "md", className = "", textClassName = "", shoesClassName = "" }) {
+  const sizes = { sm: "text-xl", md: "text-[28px]", lg: "text-4xl" };
   return (
     <div className={`flex items-center justify-center ${className}`}>
-      <span
-        className={`font-black tracking-tight text-[#F97316] ${currentSize.text} ${textClassName}`}
-      >
-        Go
-      </span>
-      <span
-        className={`flex shrink-0 items-center justify-center border-[#F97316] text-[#F97316] ${currentSize.iconBox}`}
-      >
-        <ShoppingBag size={currentSize.icon} strokeWidth={2.4} />
-      </span>
-      <span
-        className={`font-black tracking-tight text-[#03152B] ${currentSize.text} ${textClassName} ${shoesClassName}`}
-      >
-        shoes
+      <span className={`whitespace-nowrap font-bold tracking-[-0.06em] text-[#202923] ${sizes[size] || sizes.md} ${textClassName} ${shoesClassName}`}>
+        Easy Tinh<span className="ml-1 align-top text-[10px] tracking-normal">{"\u00AE"}</span>
       </span>
     </div>
   );

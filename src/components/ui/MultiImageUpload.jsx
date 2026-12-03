@@ -47,22 +47,22 @@ export default function MultiImageUpload({
   });
   return (
     <div className="min-w-0">
-      {label && <p className="mb-2 text-sm font-medium text-[#03152B]">{label}</p>}
-      {!compact && <div {...getRootProps()} className={"mb-3 cursor-pointer rounded-lg border border-dashed p-4 text-center " + (isDragActive ? "border-[#F97316] bg-orange-50" : "border-[#D7DFEA] bg-[#F8FAFD]")}>
+      {label && <p className="mb-2 text-sm font-medium text-[#202923]">{label}</p>}
+      {!compact && <div {...getRootProps()} className={"mb-3 cursor-pointer rounded-lg border border-dashed p-4 text-center " + (isDragActive ? "border-[#345C48] bg-[#F3F5F2]" : "border-[#DFE5DF] bg-[#F7F9F6]")}>
         <input {...getInputProps()} aria-label={label || "Upload images"} />
-        <UploadCloud className="mx-auto text-[#F97316]" size={24} />
+        <UploadCloud className="mx-auto text-[#345C48]" size={24} />
         <p className="mt-2 text-sm">Drag & drop images here or browse files</p>
-        <p className="mt-1 text-xs text-[#64748B]">PNG, JPG, WEBP up to {maxSize / 1024 / 1024}MB</p>
+        <p className="mt-1 text-xs text-[#647067]">PNG, JPG, WEBP up to {maxSize / 1024 / 1024}MB</p>
       </div>}
       <div className={"grid gap-2 " + (compact ? "grid-cols-[repeat(auto-fill,minmax(72px,1fr))]" : "grid-cols-3 sm:grid-cols-4")}>
-        {files.map((image, index) => <div key={image.clientId || image.id || image.url || index} className={"relative aspect-[4/5] min-w-0 overflow-hidden rounded-md border bg-[#F7F8FA] " + (image.is_primary && enablePrimary ? "border-[#267BFA]" : "border-[#D7DFEA]")}>
+        {files.map((image, index) => <div key={image.clientId || image.id || image.url || index} className={"relative aspect-[4/5] min-w-0 overflow-hidden rounded-md border bg-[#F7F8FA] " + (image.is_primary && enablePrimary ? "border-[#267BFA]" : "border-[#DFE5DF]")}>
           <button type="button" disabled={disabled || !enablePrimary} onClick={() => commit(files.map((item, i) => ({ ...item, is_primary: i === index })))} aria-label={"Set image " + (index + 1) + " as primary"} aria-pressed={enablePrimary ? Boolean(image.is_primary) : undefined} className="flex h-full w-full cursor-pointer items-center justify-center">
             <UploadImagePreview image={image} className="h-full w-full object-contain" />
           </button>
           <button type="button" disabled={disabled} onClick={() => remove(index)} aria-label={"Remove image " + (index + 1)} className="absolute right-1 top-1 flex h-5 w-5 cursor-pointer items-center justify-center rounded-full bg-[#7187A5] text-white"><X size={12} /></button>
           {enablePrimary && image.is_primary && <span className="pointer-events-none absolute bottom-1 left-1 rounded bg-[#267BFA] px-1.5 py-0.5 text-[10px] font-medium text-white">Primary</span>}
         </div>)}
-        {files.length < maxFiles && <div {...getRootProps()} className={"flex aspect-[4/5] cursor-pointer flex-col items-center justify-center gap-2 rounded-md border border-dashed text-center text-xs " + (compact ? "border-[#75A9FF] bg-[#F8FBFF] text-[#267BFA]" : "border-[#D7DFEA] text-[#64748B]")}>
+        {files.length < maxFiles && <div {...getRootProps()} className={"flex aspect-[4/5] cursor-pointer flex-col items-center justify-center gap-2 rounded-md border border-dashed text-center text-xs " + (compact ? "border-[#75A9FF] bg-[#F8FBFF] text-[#267BFA]" : "border-[#DFE5DF] text-[#647067]")}>
           {compact && <input {...getInputProps()} aria-label="Add variant images" />}
           <Plus size={22} /><span>Add Images</span>
         </div>}
