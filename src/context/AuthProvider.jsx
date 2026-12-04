@@ -85,6 +85,8 @@ export default function AuthProvider({ children }) {
         loading,
         login,
         logout,
+        updateProfile: profile => setUser(current => current ? ({ ...current, ...profile,
+          username: profile.name, profile: profile.profile_url }) : current),
       }}
     >
       {loading ? <Loading /> : children}

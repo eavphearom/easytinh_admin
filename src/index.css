@@ -226,3 +226,8 @@ body { -webkit-font-smoothing: antialiased; }
 @keyframes adminNoticeOut{to{opacity:0;transform:translateX(30px) scale(.98)}}
 @keyframes adminNoticeProgress{to{transform:scaleX(0)}}
 @media(prefers-reduced-motion:reduce){.admin-notice-enter,.admin-notice-exit{animation:none}.admin-notice-exit{opacity:0}.admin-notice-progress{animation:none}}
+
+/* No retained transform: fixed dialogs keep their viewport positioning. */
+.admin-page-enter{min-width:0;animation:adminPageEnter 280ms cubic-bezier(.2,.7,.3,1)}
+@keyframes adminPageEnter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.admin-page-enter{animation:none}}

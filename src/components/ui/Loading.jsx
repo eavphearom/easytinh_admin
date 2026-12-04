@@ -1,16 +1,12 @@
 import { cn } from "@/lib/utils";
 
-export default function Loading({
-  overlay = false,
-  className,
-  ...props
-}) {
+export default function Loading({ overlay = false, className, ...props }) {
   return (
     <div
       className={cn(
         "fixed inset-0 z-[9999] flex items-center justify-center",
         overlay ? "bg-black/0" : "bg-[#F1F4F0]",
-        className
+        className,
       )}
     >
       <style>{`
@@ -19,24 +15,23 @@ export default function Loading({
           100% { opacity: 0.15; }
         }
       `}</style>
-
+      {/* hide loading is use invisible */}
       <span
         role="status"
-        className="box-border inline-block size-10 text-[#345C48]"
+        className="box-border inline-block size-10 text-[#345C48] invisible"
         {...props}
       >
         <span
           aria-hidden="true"
           className="relative top-1/2 left-1/2 block size-full"
         >
-          {Array.from({ length: 12 }, (_, index) => (
+          {Array.from({ length: 12   }, (_, index) => (
             <span
               key={index}
               className="absolute top-[-3.9%] left-[-10%] block h-[8%] w-[24%] rounded-full bg-current"
               style={{
                 transform: `rotate(${index * 30}deg) translate(146%)`,
-                animation:
-                  "loading-ui-classic-fade 1.2s linear infinite",
+                animation: "loading-ui-classic-fade 1.2s linear infinite",
                 animationDelay: `${(index - 12) * 0.1}s`,
               }}
             />

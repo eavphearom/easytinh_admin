@@ -12,6 +12,7 @@ export default function AdminLayout() {
       <Sidebar
         isOpen={isSidebarOpen}
         isCollapsed={isSidebarCollapsed}
+        onSidebarToggle={() => setIsSidebarCollapsed(value => !value)}
         onClose={() => setIsSidebarOpen(false)}
       />
 

@@ -1,7 +1,6 @@
 import {
   Bell,
-  PanelLeftClose,
-  PanelLeftOpen,
+  Menu,
   Expand,
   Shrink,
 } from "lucide-react";
@@ -81,22 +80,20 @@ export default function Navbar({
             className="rounded-lg border cursor-pointer border-[#DFE5DF] p-2 text-[#647067] lg:hidden"
             aria-label="Open sidebar"
           >
-            <PanelLeftOpen size={20} />
+            <Menu size={20} aria-hidden="true" />
           </button>
 
-          <button
+          {isSidebarCollapsed && <button
             type="button"
             onClick={onSidebarToggle}
-            className="hidden rounded-lg cursor-pointer border border-[#DFE5DF] p-2 text-[#647067] transition hover:bg-[#EDF2ED] hover:text-[#202923] lg:inline-flex"
-            aria-label={isSidebarCollapsed ? "Show sidebar" : "Hide sidebar"}
-            title={isSidebarCollapsed ? "Show sidebar" : "Hide sidebar"}
+            className="hidden h-10 w-10 cursor-pointer items-center justify-center rounded-lg text-[#345C48] transition hover:bg-[#EDF2ED] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#345C48] lg:inline-flex"
+            aria-label="Show sidebar"
+            aria-expanded={false}
+            aria-controls="admin-sidebar"
+            title="Show sidebar"
           >
-            {isSidebarCollapsed ? (
-              <PanelLeftOpen size={18} />
-            ) : (
-              <PanelLeftClose size={18} />
-            )}
-          </button>
+            <Menu size={21} strokeWidth={1.8} aria-hidden="true" />
+          </button>}
 
           {/* <label className="relative hidden w-72 sm:block lg:w-96">
             <Search

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense } from "react";
 import { Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
 
 // Layout
@@ -36,27 +36,14 @@ function PageSuspense() {
   const skipLoading = state?.skipPageLoading === true;
   return (
     <Suspense fallback={skipLoading ? null : <Loading overlay />}>
-      <PageContent key={pathname} skipLoading={skipLoading} />
+      <PageContent key={pathname} />
     </Suspense>
   );
 }
 
-function PageContent({ skipLoading = false }) {
-  const [ready, setReady] = useState(skipLoading);
-
-  useEffect(() => {
-    if (skipLoading) return;
-    const timer = window.setTimeout(() => setReady(true), 350);
-    return () => window.clearTimeout(timer);
-  }, [skipLoading]);
-
-  // Only pathname changes remount this boundary; filters and modals stay mounted.
-  return (
-    <>
-      <Outlet />
-      {!skipLoading && !ready && <Loading overlay />}
-    </>
-  );
+function PageContent() {
+  // Animate only navigation; filters and modal updates do not restart it.
+  return <div className="admin-page-enter"><Outlet /></div>;
 }
 export default function AppRoutes() {
   const { user } = useAuth();
@@ -85,7 +72,8 @@ export default function AppRoutes() {
             <Route path="/products/create" element={<ProductCreatePage />} />
             <Route path="/products/:id/edit" element={<ProductEditPage />} />
             <Route path="/variants" element={<VariantPage />} />
-            <Route path="/stock-movement" element={<StockMovementPage />} />
+            <Route path="/settings/stock-movement" element={<StockMovementPage />} />
+            <Route path="/stock-movement" element={<Navigate to="/settings/stock-movement" replace />} />
             <Route path="/settings/delivery" element={<DeliveryPage />} />
             <Route path="/setting/delivery" element={<Navigate to="/settings/delivery" replace />} />
             <Route path="/orders" element={<OrderPage />} />

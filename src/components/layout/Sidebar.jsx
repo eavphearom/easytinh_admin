@@ -1,16 +1,20 @@
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import {
-  Badge,
+  BadgeCheck,
+  Image,
+  Store,
+  Shapes,
+  Shirt,
+  ArrowLeftRight,
+  ClipboardList,
   ChevronDown,
+  ChevronLeft,
   LayoutDashboard,
   LogOut,
-  Package,
   Palette,
   Ruler,
   Settings,
   ShieldCheck,
-  ShoppingBag,
-  Tags,
   Truck,
   Users,
   X,
@@ -21,14 +25,14 @@ import { useState } from "react";
 import { useAuth } from "../../features/auth/hooks/useAuth";
 const menuItems = [
   { label: "Dashboard", to: "/", icon: LayoutDashboard },
-  { label: "Banner", to: "/banner", icon: Tags },
-  { label: "Departments", to: "/departments", icon: Tags },
-  { label: "Brand", to: "/brand", icon: Badge },
+  { label: "Banner", to: "/banner", icon: Image },
+  { label: "Departments", to: "/departments", icon: Store },
+  { label: "Brand", to: "/brand", icon: BadgeCheck },
   { label: "Color", to: "/color", icon: Palette },
   { label: "Size", to: "/size", icon: Ruler },
-  { label: "Category", to: "/category", icon: Tags },
-  { label: "Products", to: "/products", icon: Package },
-  { label: "Orders", to: "/orders", icon: ShoppingBag },
+  { label: "Category", to: "/category", icon: Shapes },
+  { label: "Products", to: "/products", icon: Shirt },
+  { label: "Orders", to: "/orders", icon: ClipboardList },
   { label: "Customers", to: "/customers", icon: Users },
 
   {
@@ -40,7 +44,7 @@ const menuItems = [
       {
         label: "Stock Movement",
         to: "/settings/stock-movement",
-        icon: Package,
+        icon: ArrowLeftRight,
       },
       { label: "User & Role", to: "/user-role", icon: ShieldCheck },
     ],
@@ -51,6 +55,7 @@ export default function Sidebar({
   isOpen = false,
   isCollapsed = false,
   onClose,
+  onSidebarToggle,
 }) {
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -88,12 +93,18 @@ export default function Sidebar({
       />
 
       <aside
+        id="admin-sidebar"
         className={`fixed inset-y-0 left-0 z-50 flex w-[240px] flex-col bg-[#244333] text-white shadow-xl transition-transform duration-200 ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         } ${isCollapsed ? "lg:-translate-x-full" : "lg:translate-x-0"}`}
       >
-        <div className="relative flex h-[76px] items-center justify-center px-5">
+        <div className="relative flex h-[76px] shrink-0 items-center justify-start pl-5 pr-14">
           <BrandLogo size="md" shoesClassName="text-white" />
+          <button type="button" onClick={onSidebarToggle}
+            className="absolute right-3 hidden h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-[#B4C8B8] transition hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:inline-flex"
+            aria-label="Hide sidebar" aria-expanded={!isCollapsed} aria-controls="admin-sidebar" title="Hide sidebar">
+            <ChevronLeft size={21} strokeWidth={1.8} aria-hidden="true" />
+          </button>
 
           <button
             type="button"
@@ -134,7 +145,7 @@ export default function Sidebar({
                         : "text-[#B4C8B8] hover:bg-white/10 hover:text-white"
                     }`}
                   >
-                    <Icon size={17} />
+                    <Icon size={18} strokeWidth={1.8} className="shrink-0" aria-hidden="true" />
                     {item.label}
                     <ChevronDown
                       size={16}
@@ -161,7 +172,7 @@ export default function Sidebar({
                             }`
                           }
                         >
-                          <ChildIcon size={16} />
+                          <ChildIcon size={17} strokeWidth={1.8} className="shrink-0" aria-hidden="true" />
                           {child.label}
                         </NavLink>
                       );
@@ -184,7 +195,7 @@ export default function Sidebar({
                   }`
                 }
               >
-                <Icon size={17} />
+                <Icon size={18} strokeWidth={1.8} className="shrink-0" aria-hidden="true" />
                 {item.label}
               </NavLink>
             );
